@@ -3,10 +3,16 @@ The SNYPR HDFS Custom Analytics spark application is a sample code to demonstrat
 
 ## CODE FLOW:
 ```
-com.snypr.hdfscustomanalytics 
-	-- HDFSCustomExecutor.Main 
-		-- HDFSCustomUtil.executeCustomPolicy 
-			-- com.securonix.kafkaclient.producers 
+com.snypr.hdfscustomanalytics
+	|
+	|
+	-- HDFSCustomExecutor.Main
+		|
+		|
+		-- HDFSCustomUtil.executeCustomPolicy
+			|
+			|
+			-- com.securonix.kafkaclient.producers
 ```
 
 ### HDFSCustomExecutor: 
