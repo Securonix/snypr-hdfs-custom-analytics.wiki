@@ -5,6 +5,19 @@ import com.securonix.snyper.config.beans.HadoopConfigBean;
 import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 ```
+```
+public static PolicyMaster policy;
+/*Entry point for the job, expect policy ID:
+public static PolicyMaster policy;
+/*Entry point for the job, expect policy ID:
+	@param args Arguments passed to the main method by the Spark Submit
+	@throws java.lang.Exception
+	@author ManishKumar
+	@version 1.0
+	@since 2017-03-31*/
+public static void main(String args[]) throws Exception {
+
+```
 **This is bold text** <br/>
 *This text is italicized* <br/>
 ~~This was mistaken text~~ <br/>
@@ -19,3 +32,5 @@ This site was built using [GitHub Pages](https://pages.github.com/).
 1. First list item
    - First nested list item
      - Second nested list item
+
+Tanuj
