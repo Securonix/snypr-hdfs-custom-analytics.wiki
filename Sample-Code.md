@@ -8,7 +8,7 @@ HDFSCustomExecutor:
 - Reads configurations for Kafka / HBase <br>
 
 HDFSCustomUtil: 
-- Queries HDFS and performs Analytics. 
+- Queries HDFS and performs Analytics
 - Sends violations to Kafka Violation Topic
 - Generates violationEvents
 
