@@ -98,7 +98,7 @@ Uses the violationList to collect all the violation data:
 ```
     private final static List<EnrichedEventObject> violationList = new ArrayList<>();
 ```
-Execute custom queries on HDFS usingexecuteCustomPolicy method:
+Execute custom queries on HDFS using executeCustomPolicy method:
 ```
  * EEO object gets generated from HDFS records.Detected violations get publish into the Violation Topic.
      * @throws java.lang.Exception
