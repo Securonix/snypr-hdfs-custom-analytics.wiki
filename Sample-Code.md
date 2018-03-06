@@ -1,6 +1,14 @@
 # HDFS Custom Spark Analyzer for SNYPR
 The HDFS Custom Spark Analyzer for SNYPR allows you to write a custom Spark job to analyze events and detect violations. The violations results then appear on the SNYPR Security Command Center so you can detect, react, and respond to threats unique to your organization. 
 
+FLOW:
+YARN --> SPARK APPLICATION --> HDFSCustomExecutor --> HDFSCustomUtil 
+
+HDFSCustomExecutor: Reads configurations for Kafka / Hbase
+HDFSCustomUtil: Queries HDFS and performs Analytics. Sends vioaltions to Kafka Vioaltion Topic
+
+Generates violationEvents
+
 Use the following sample code to write your own Spark app for SNYPR. 
 
 ## HDFSCustomExecutor class
