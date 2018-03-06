@@ -100,7 +100,7 @@ Uses the violationList to collect all the violation data:
 ```
 Execute custom queries on HDFS using executeCustomPolicy method:
 ```
- * EEO object gets generated from HDFS records.Detected violations get publish into the Violation Topic.
+ * EEO object gets generated from HDFS records. Detected violations get published into the Violation Topic.
      * @throws java.lang.Exception
      * @author ManishKumar
      * @version 1.0
