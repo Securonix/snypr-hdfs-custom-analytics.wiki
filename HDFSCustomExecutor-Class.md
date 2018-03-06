@@ -6,7 +6,7 @@ Perform the following steps:
    package com.snypr.hdfscustomanalytics;
 
 2. Import the following: <br>
-   `<font family=Courier>`import com.securonix.application.hadoop.HadoopConfigUtil;<br>
+   `import com.securonix.application.hadoop.HadoopConfigUtil;<br>
    import com.securonix.kafkaclient.producers.EEOProducer;<br>
    import com.securonix.snyper.config.beans.HadoopConfigBean;<br>
    import java.util.Map;<br>
@@ -20,7 +20,7 @@ Perform the following steps:
    import java.util.Arrays;<br>
    import java.util.HashSet;<br>
    import java.util.Properties;<br>
-   import java.util.Set;
+   import java.util.Set;`
 3. Specify the class:
    public class HDFSCustomExecutor {
 
