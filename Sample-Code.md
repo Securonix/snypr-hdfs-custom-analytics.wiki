@@ -86,7 +86,6 @@ Starts processing for custom analytics:
 ```
 HDFSCustomUtil.executeCustomPolicy(policy);
     }
-
 }
 ```
 ## HDFSCustomUtil Class
