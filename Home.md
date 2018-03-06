@@ -1,3 +1,14 @@
+# Quick Start
+
+Step 1:
+
+Step 2:
+
+Step 3: 
+
+Step 4:
+
+
 [How to set up your environment?](Setup-your-environment)
 
 Understand the sample code <br/>
