@@ -2,30 +2,30 @@ The HDFSCustomExecutor class provides an example to assist you to write a Spark 
 
 Perform the following steps:
 
-1. Specify the package: 
-   package com.snypr.hdfscustomanalytics;
-
+1. Specify the package:
+``` 
+package com.snypr.hdfscustomanalytics;
+```
 2. Import the following:
 ```
-import com.securonix.application.hadoop.HadoopConfigUtil;<br>
-import com.securonix.kafkaclient.producers.EEOProducer;<br>
-import com.securonix.snyper.config.beans.HadoopConfigBean;<br>
-import java.util.Map;<br>
-import org.apache.logging.log4j.LogManager;<br>
-import org.apache.logging.log4j.Logger;<br>
-import com.securonix.application.hibernate.tables.PolicyMaster;<br>
-import com.securonix.hadoop.util.SnyperUtil;<br>
-import com.securonix.kafkaclient.producers.KafkaProducerFactory;<br>
-   import com.securonix.snyper.config.beans.KafkaConfigBean;<br>
-   import com.securonix.snyper.policyengine.PolicyUtil;<br>
-   import java.util.Arrays;<br>
-   import java.util.HashSet;<br>
-   import java.util.Properties;<br>
-   import java.util.Set;
+import com.securonix.application.hadoop.HadoopConfigUtil;
+import com.securonix.kafkaclient.producers.EEOProducer;
+import com.securonix.snyper.config.beans.HadoopConfigBean;
+import java.util.Map;
+import org.apache.logging.log4j.LogManager;
+import org.apache.logging.log4j.Logger;
+import com.securonix.application.hibernate.tables.PolicyMaster;
+import com.securonix.hadoop.util.SnyperUtil;
+import com.securonix.kafkaclient.producers.KafkaProducerFactory;
+import com.securonix.snyper.config.beans.KafkaConfigBean;
+import com.securonix.snyper.policyengine.PolicyUtil;
+import java.util.Arrays;
+import java.util.HashSet;
+import java.util.Properties;
+import java.util.Set;
    ```
-
-
 3. Specify the class:
+```
    public class HDFSCustomExecutor {
 
    public static HadoopConfigBean hcb;
@@ -36,15 +36,15 @@ import com.securonix.kafkaclient.producers.KafkaProducerFactory;<br>
 
    public static PolicyMaster policy;
 
-   _Entry point for the job, expect policy ID:_
+   *_Entry point for the job, expect policy ID:_
    _@param args Arguments passed to the main method by the Spark Submit_
    _@throws java.lang.Exception_
    _@author ManishKumar_
    _@version 1.0_
-   _@since 2017-03-31_
+   _@since 2017-03-31_*
 
    public static void main(String args[]) throws Exception {
-
+```
 4. Extract Arguments passed to the Main Method:
    final Map<String, String> argumentsMap = SnyperUtil.extractArguments(args);
 
