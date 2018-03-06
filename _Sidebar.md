@@ -1,30 +1,26 @@
 # Overview
 [[Quick start]]
 
-[[Browser benefits]]
+[[Design]]
 
-[[Features]]
+[[Development Environment]]
 
-[[Examples]]
+[[Sample Code]]
 
-# Test design
-[[Interfaces]]
+# Custom Analytics
+[[Streaming Analytics]]
 
-[[XML specification]]
+[[Batched Analytics]]
 
-[[Test_create tool]]
+[[Test and Deploy]]
 
-[[Pooling tests]]
+# Branching Model
+[[Pull Requests]]
 
-# Running a test
-[[Local test]]
-
-[[Remote test]]
-
-[[Sample rate]]
+[[For Contributors]]
 
 # Other
 
-[[Analysis and diagnostics]]
+[[FAQ]]
 
 [[Troubleshooting]]
