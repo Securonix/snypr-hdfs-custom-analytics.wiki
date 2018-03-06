@@ -1,23 +1,27 @@
-# HDFS Custom Spark Analyzer for SNYPR
-The HDFS Custom Spark Analyzer for SNYPR allows you to write a custom Spark job to analyze events and detect violations. The violations results then appear on the SNYPR Security Command Center so you can detect, react, and respond to threats unique to your organization. 
+# SNYPR-HDFS-Custom-Analytics Spark Application for SNYPR
+The SNYPR HDFS Custom Analytics spark application is a sample code to demonstrate how a spark application must be written to analyze events and detect violations. The violations then appear on the SNYPR Security Command Center so you can  respond to threats unique to your organization. 
 
-FLOW:
-YARN --> SPARK APPLICATION --> HDFSCustomExecutor --> HDFSCustomUtil 
+## CODE FLOW:
+(P) com.snypr.hdfscustomanalytics
+    --> (C)HDFSCustomExecutor.Main
+           --> (C)HDFSCustomUtil.executeCustomPolicy
+                  --> (P) com.securonix.kafkaclient.producers
 
-HDFSCustomExecutor: 
-- Reads configurations for Kafka / HBase <br>
 
-HDFSCustomUtil: 
-- Queries HDFS and performs Analytics
-- Sends violations to Kafka Violation Topic
-- Generates violationEvents
+### HDFSCustomExecutor: 
+* Reads configurations for Kafka / HBase / HDFS <br>
+
+### HDFSCustomUtil: 
+* Queries HDFS and performs Analytics
+* Sends violations to Kafka Violation Topic
+* Generates violationEvents
 
 Use the following sample code to write your own Spark app for SNYPR. 
 
 ## HDFSCustomExecutor class
-The HDFSCustomExecutor class provides an example to assist you to write a Spark Application that can be launched within the SNYPR cluster to enable users to write their own analytics. The HDFSCustomExecutor class executes custom queries and detects violations from events stored in HDFS. The violations are published to the violation topic for downstream risk scoring. 
+The HDFSCustomExecutor class is a helper class that reads the configurations that have been set for the SNYPR cluster in the SNYPR console. This includes connection details and information about HDFS and Kafka.
 
-Use the following sample code to write your own HDFSCustomExecutor class: 
+The main method in the HDFSCustomExecutor class is called first when the SPARK application is launched. In this method, the policyId is expected as an argument.
 
 Extracts Arguments passed to the Main Method:
 ```
@@ -32,6 +36,8 @@ Extracts Arguments passed to the Main Method:
             System.exit(-1);
         }
 ```
+Next, the HDFSCustomExecutor class reads the hadoop configuration details from the SNYPR console database as shown below.
+
 Reads Hadoop settings from the SNYPR database:
    *Note: This contains all the connection details for the various Hadoop components, including Kafka and HBase. 
     If the Hadoop settings are not available, the Spark job will fail to start up.*
@@ -77,11 +83,7 @@ Gets the PolicyID from the VM arguments of the job's run script.
         Properties props = new Properties();
         props.put("source", HadoopConfigBean.KAFKA_SOURCE.CLUSTER);
 ```
-Gets the Kafka Publisher to publish data into the Violation Topic:
-```
-    eeoProducer = (EEOProducer)KafkaProducerFactory.INSTANCE.getProducer(KafkaProducerFactory.TYPE_OF_MESSAGE.EEO, 
-    kafkaConfigBean, props);
-```
+
 Starts processing for custom analytics: 
 ```
 HDFSCustomUtil.executeCustomPolicy(policy);
@@ -243,7 +245,9 @@ public static void collectViolations(final Iterator<HashMap<String, Object>> ite
             // eeo object is added to violationList
             violationList.add(eeo);
         }
-
+```
+Gets the Kafka Publisher to publish data into the Violation Topic:
+```
         if (!violationList.isEmpty()) {
             HDFSCustomExecutor.eeoProducer.publish(violationList, HDFSCustomExecutor.violationTopic);
             LOGGER.debug("Violations published # {}", violationList.size());
