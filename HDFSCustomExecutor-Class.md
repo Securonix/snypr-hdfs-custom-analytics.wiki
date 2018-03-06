@@ -36,12 +36,12 @@ import java.util.Set;
 
    public static PolicyMaster policy;
 
-   *_Entry point for the job, expect policy ID:_
+   _Entry point for the job, expect policy ID:_
    _@param args Arguments passed to the main method by the Spark Submit_
    _@throws java.lang.Exception_
    _@author ManishKumar_
    _@version 1.0_
-   _@since 2017-03-31_*
+   _@since 2017-03-31_
 
    public static void main(String args[]) throws Exception {
 ```
