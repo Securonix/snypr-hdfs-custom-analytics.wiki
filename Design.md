@@ -1,1 +1,1 @@
-![batch Analytics Design](images/BatchedAnalytics.png)
+![batch Analytics Design](BatchedAnalytics.png)
