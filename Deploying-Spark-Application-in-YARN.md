@@ -1,6 +1,4 @@
-- Understand the Sample Code
-- Write your own anallytics
-- Build & Compile
+
 
 
 The HDFSCustomExecutor class provides an example to assist you to write a Spark Application that can be launched within the SNYPR cluster to enable users to write their own analytics. The HDFSCustomExecutor class executes custom queries and detects violations from events stored in HDFS. The violations are published to the violation topic for downstream risk scoring. 
