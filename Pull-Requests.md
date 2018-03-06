@@ -9,8 +9,8 @@ and what it means to those working with the snypr-hdfs-custom-analytics.
 	goal is that cloning from master should always be possible and *stable*.
 
 * 	`devel`: this is the branch where active work for the next release is.
-	It should be generally stable, and if you're actively working on developing
-	the Splunk SDK for Python or want the latest and greatest, this is where you want to
+	It should be generally stable, and if you're contributing to
+	the snypr-hdfs-custom-analytics or want the latest and greatest, this is where you want to
 	be.
 
 * 	`feature/*`: these are "topic" branches, where larger features or 
