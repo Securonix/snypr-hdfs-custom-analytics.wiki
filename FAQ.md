@@ -14,4 +14,4 @@ _NOTE: this page is meant to serve as a FAQ specifically for the SNYPR HDFS Cust
 * 	**Where can I get the latest and greatest bits?**
 
 	They will most likely be in our `develop` branch. Refer to our
-	[[Branching Model]] page to understand how we're working.
+	[[Pull-Requests]] page to understand how we're working.
