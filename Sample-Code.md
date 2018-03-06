@@ -319,9 +319,11 @@ public static void collectViolations(final Iterator<HashMap<String, Object>> ite
 The EEOUtil provides a method to generate an Enriched Event Object (EEO). 
 
 Use the following sample code to generate an EEO:
+
 1. Specify the package:
 ```
    package com.snypr.hdfscustomanalytics;
+```
 2. Import the following: 
 ```
    import static com.securonix.application.hadoop.uiUtil.websocket.MappedAttributeList.*;
@@ -329,6 +331,7 @@ Use the following sample code to generate an EEO:
    import java.util.Map;
    import org.apache.logging.log4j.LogManager;
    import org.apache.logging.log4j.Logger;
+```
 3. Specify the class:
 ```
 public class EEOUtil {
