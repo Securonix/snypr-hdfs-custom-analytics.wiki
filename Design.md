@@ -1,1 +1,1 @@
-![batch Analytics Design](images/BatchedAnalytics.png)
+![batch Analytics Design](https://github.com/Securonix/snypr-hdfs-custom-analytics/blob/master/images/BatchedAnalytics.png)
