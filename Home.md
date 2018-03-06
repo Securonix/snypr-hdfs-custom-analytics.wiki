@@ -4,7 +4,7 @@ This wiki will lead you through the following steps to create your own custom Sp
 
 Step 1: [Download the snypr-hdfs-custom-analytics package from the repository.](https://github.com/Securonix/snypr-hdfs-custom-analytics)
 
-Step 2: Set up you environment. 
+Step 2: [Set up you environment.](Setup-your-environment)
 
 Step 3: Write your own Spark Application.
 
