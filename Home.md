@@ -1,6 +1,6 @@
-Setup your environment
-Understand the sample code
-Write your own Spark Application
-Deploy the Spark Application in SNYPR
-Test
+Setup your environment<br/>
+Understand the sample code <br/>
+Write your own Spark Application <br/>
+Deploy the Spark Application in SNYPR <br/>
+Test <br/>
 
