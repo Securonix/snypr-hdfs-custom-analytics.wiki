@@ -1,5 +1,5 @@
 # Overview
-[[Quick start]]
+[Quick Start](home)
 
 [[Design]]
 
