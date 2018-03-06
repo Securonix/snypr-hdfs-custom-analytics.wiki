@@ -6,23 +6,25 @@ Perform the following steps:
    package com.snypr.hdfscustomanalytics;
 
 2. Import the following:
-   ```
+```
 import com.securonix.application.hadoop.HadoopConfigUtil;<br>
 import com.securonix.kafkaclient.producers.EEOProducer;<br>
-   import com.securonix.snyper.config.beans.HadoopConfigBean;<br>
-   import java.util.Map;<br>
-   import org.apache.logging.log4j.LogManager;<br>
-   import org.apache.logging.log4j.Logger;<br>
-   import com.securonix.application.hibernate.tables.PolicyMaster;<br>
-   import com.securonix.hadoop.util.SnyperUtil;<br>
-   import com.securonix.kafkaclient.producers.KafkaProducerFactory;<br>
+import com.securonix.snyper.config.beans.HadoopConfigBean;<br>
+import java.util.Map;<br>
+import org.apache.logging.log4j.LogManager;<br>
+import org.apache.logging.log4j.Logger;<br>
+import com.securonix.application.hibernate.tables.PolicyMaster;<br>
+import com.securonix.hadoop.util.SnyperUtil;<br>
+import com.securonix.kafkaclient.producers.KafkaProducerFactory;<br>
    import com.securonix.snyper.config.beans.KafkaConfigBean;<br>
    import com.securonix.snyper.policyengine.PolicyUtil;<br>
    import java.util.Arrays;<br>
    import java.util.HashSet;<br>
    import java.util.Properties;<br>
    import java.util.Set;
-```
+   ```
+
+
 3. Specify the class:
    public class HDFSCustomExecutor {
 
