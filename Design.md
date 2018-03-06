@@ -1,1 +1,1 @@
-[[/images/BatchedAnalytics.png|Batched Anlytics]]
+![Batched Anlytcis](images/BatchedAnalytics.png)
