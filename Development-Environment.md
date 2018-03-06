@@ -1,0 +1,1 @@
+* Clone the snypr-hdfs-custom-analytics repository using this url: https://github.com/Securonix/snypr-hdfs-custom-analytics.git
