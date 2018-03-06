@@ -2,10 +2,10 @@
 The SNYPR HDFS Custom Analytics spark application is a sample code to demonstrate how a spark application must be written to analyze events and detect violations. The violations then appear on the SNYPR Security Command Center so you can  respond to threats unique to your organization. 
 
 ## CODE FLOW:
-(P) com.snypr.hdfscustomanalytics <br/>
-    --> (C)HDFSCustomExecutor.Main <br/>
-           --> (C)HDFSCustomUtil.executeCustomPolicy <br/>
-                  --> (P) com.securonix.kafkaclient.producers <br/>
+com.snypr.hdfscustomanalytics <br/>
+    --> HDFSCustomExecutor.Main <br/>
+           --> HDFSCustomUtil.executeCustomPolicy <br/>
+                  --> com.securonix.kafkaclient.producers <br/>
 
 
 ### HDFSCustomExecutor: 
