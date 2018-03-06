@@ -2,7 +2,7 @@ The HDFSCustomExecutor class provides an example to assist you to write a Spark 
 
 Perform the following steps:
 
-1. Specify the package: <br>
+1. Specify the package: 
    package com.snypr.hdfscustomanalytics;
 
 2. Import the following: <br>
