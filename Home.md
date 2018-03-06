@@ -8,7 +8,7 @@ This wiki will lead you through the following steps to create your own custom Sp
 
 **Step 3:** [Write your own Spark Application.](Sample-Code)
 
-**Step 4:** Deploy the Spark Application in SNYPR.(
+**Step 4:** Deploy the Spark Application in SNYPR.(Test-and-Deploy)
 
-**Step 5:** Test your new Spark Application.
+**Step 5:** Test your new Spark Application.(Test-and-Deploy)
 
