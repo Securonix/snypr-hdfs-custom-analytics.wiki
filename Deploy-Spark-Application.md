@@ -52,6 +52,7 @@ import java.util.Set;
     public static void main(String args[]) throws Exception {
 ```
 4. Extract Arguments passed to the Main Method:
+```
    final Map<String, String> argumentsMap = SnyperUtil.extractArguments(args);
 
    if (!argumentsMap.containsKey("-pId")) {
@@ -64,6 +65,7 @@ import java.util.Set;
    System.err.println();
    System.exit(-1);
         }
+```
 5. Read Hadoop settings from the SNYPR database. 
    _Note: This contains all the connection details for the various Hadoop components, including Kafka and HBase. 
     If the Hadoop settings are not available, the Spark job will fail to start up._
