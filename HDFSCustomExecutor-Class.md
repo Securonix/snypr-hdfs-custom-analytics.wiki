@@ -5,6 +5,7 @@ Perform the following steps:
 1. Specify the package:
 ``` 
 package com.snypr.hdfscustomanalytics;
+
 ```
 2. Import the following:
 ```
@@ -26,24 +27,26 @@ import java.util.Set;
    ```
 3. Specify the class:
 ```
-   public class HDFSCustomExecutor {
+ public class HDFSCustomExecutor {
 
-   public static HadoopConfigBean hcb;
-   public static EEOProducer eeoProducer;
-   public static String violationTopic;
+    public static HadoopConfigBean hcb;
+    public static EEOProducer eeoProducer;
+    public static String violationTopic;
 
-   private final static Logger LOGGER = LogManager.getLogger();
+    private final static Logger LOGGER = LogManager.getLogger();
 
-   public static PolicyMaster policy;
+    public static PolicyMaster policy;
 
-   _Entry point for the job, expect policy ID:_
-   _@param args Arguments passed to the main method by the Spark Submit_
-   _@throws java.lang.Exception_
-   _@author ManishKumar_
-   _@version 1.0_
-   _@since 2017-03-31_
-
-   public static void main(String args[]) throws Exception {
+    /**
+     * Entry point for the job, expect policy Id
+     *
+     * @param args Arguments passed to the main method by the Spark Submit
+     * @throws java.lang.Exception
+     * @author ManishKumar
+     * @version 1.0
+     * @since 2017-03-31
+     */
+    public static void main(String args[]) throws Exception {
 ```
 4. Extract Arguments passed to the Main Method:
    final Map<String, String> argumentsMap = SnyperUtil.extractArguments(args);
