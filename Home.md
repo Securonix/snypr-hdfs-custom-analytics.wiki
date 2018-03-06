@@ -5,11 +5,11 @@ import com.securonix.snyper.config.beans.HadoopConfigBean;
 import java.util.Map;
 import org.apache.logging.log4j.LogManager;
 ```
-**This is bold text**
-*This text is italicized*
-~~This was mistaken text~~
-**This text is _extremely_ important**
-> Pardon my French
+**This is bold text** <br/>
+*This text is italicized* <br/>
+~~This was mistaken text~~ <br/>
+**This text is _extremely_ important** <br/>
+> Pardon my French <br/>
 Use `git status` to list all new or modified files that haven't yet been committed.
 This site was built using [GitHub Pages](https://pages.github.com/).
 [Contribution guidelines for this project](docs/CONTRIBUTING.md)
