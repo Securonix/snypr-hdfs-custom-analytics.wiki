@@ -8,12 +8,12 @@ The HDFSCustomExecutor class provides an example to assist you to write a Spark 
 
 Use the following sample code to write your own HDFSCustomExecutor class: 
 
-1. Specify the package:
+Specifies the package:
 ``` 
 package com.snypr.hdfscustomanalytics;
 
 ```
-2. Import the following:
+Imports the required classes:
 ```
 import com.securonix.application.hadoop.HadoopConfigUtil;
 import com.securonix.kafkaclient.producers.EEOProducer;
@@ -31,7 +31,7 @@ import java.util.HashSet;
 import java.util.Properties;
 import java.util.Set;
    ```
-3. Specify the class:
+Specifies the class:
 ```
  public class HDFSCustomExecutor {
 
@@ -54,7 +54,7 @@ import java.util.Set;
      */
     public static void main(String args[]) throws Exception {
 ```
-4. Extract Arguments passed to the Main Method:
+Extracts Arguments passed to the Main Method:
 ```
         if (!argumentsMap.containsKey("-pId")) {
 
@@ -67,7 +67,7 @@ import java.util.Set;
             System.exit(-1);
         }
 ```
-5. Read Hadoop settings from the SNYPR database. 
+Reads Hadoop settings from the SNYPR database:
    *Note: This contains all the connection details for the various Hadoop components, including Kafka and HBase. 
     If the Hadoop settings are not available, the Spark job will fail to start up.*
 ```
@@ -77,7 +77,7 @@ import java.util.Set;
             System.exit(1);
         }
 ```
-6. Extract Kafka connection details.
+Extracts Kafka connection details:
   *Note: If the Kafka settings are not available, the Spark job will fail to start up.*
 ```
   KafkaConfigBean kafkaConfigBean = hcb.getKafkaConfigBean();
@@ -86,13 +86,13 @@ import java.util.Set;
             System.exit(-1);
         }
 ```
-7. Extract the Violation Topic from the Kafka Connection Details.
+Extracts the Violation Topic from the Kafka Connection Details:
 ```
       final Set<String> topicsSet = new HashSet<>(Arrays.asList(kafkaConfigBean.getViolationTopic().split(",")));
       violationTopic = topicsSet.iterator().next();
       LOGGER.debug("Violation topic- {}", violationTopic);
 ```
-8. Get the PolicyID from the VM arguments of the job's run script. 
+Gets the PolicyID from the VM arguments of the job's run script. 
   *Note: If the policy ID is not available, the Spark job will fail to start up.*
 ```
  long policyId = 0;
@@ -112,12 +112,12 @@ import java.util.Set;
         Properties props = new Properties();
         props.put("source", HadoopConfigBean.KAFKA_SOURCE.CLUSTER);
 ```
-9. Get the Kafka Publisher to publish data into the Violation Topic:
+Gets the Kafka Publisher to publish data into the Violation Topic:
 ```
     eeoProducer = (EEOProducer)KafkaProducerFactory.INSTANCE.getProducer(KafkaProducerFactory.TYPE_OF_MESSAGE.EEO, 
     kafkaConfigBean, props);
 ```
-10.Start processing for custom analytics: 
+Starts processing for custom analytics: 
 ```
 HDFSCustomUtil.executeCustomPolicy(policy);
     }
@@ -129,11 +129,11 @@ The HDFSCustomUtil class executes custom queries and detects violations from eve
 
 Use the following sample code to write your own HDFSCustomUtil class: 
 
-1. Specify the package:
+Specifies the package:
 ```
 package com.snypr.hdfscustomanalytics;
 ```
-2. Import the following: 
+Imports the required classes: 
 ```
 import com.securonix.application.hibernate.tables.PolicyMaster;
 import com.securonix.application.impala.ImpalaDbUtil;
@@ -149,17 +149,17 @@ import org.apache.logging.log4j.LogManager;
 import org.apache.logging.log4j.Logger;
 
 ```
-3. Specify the class:
+Specifies the class:
 ```
 public class HDFSCustomUtil {
 
     private final static Logger LOGGER = LogManager.getLogger();
 ```
-4. Use the violationList to collect all the violation data:
+Uses the violationList to collect all the violation data:
 ```
     private final static List<EnrichedEventObject> violationList = new ArrayList<>();
 ```
-5. Use executeCustomPolicy method to execute custom queries on HDFS:
+Execute custom queries on HDFS usingexecuteCustomPolicy method:
 ```
  * EEO object gets generated from HDFS records.Detected violations get publish into the Violation Topic.
      * @throws java.lang.Exception
@@ -171,11 +171,11 @@ public class HDFSCustomUtil {
 
     public static void executeCustomPolicy(PolicyMaster policy) throws Exception {
 ```
-6. Use the following statement to collect all the events that are detected as violations:
+Collects all the events that are detected as violations:
 ```
         List<HashMap<String, Object>> violationEvents = null;
 ```
-7. Enter a violationQuery that is used to get violation entities: 
+Gets violation entities using a violationQuery: 
 ```
         final String violationQuery = "select accountname, year, month, dayofmonth, hour, minute from 
         securonixresource162incoming where transactionstring1='LOGON FAILED' group by accountname, year, month, 
@@ -183,7 +183,7 @@ public class HDFSCustomUtil {
 
         try {
 ```
-8. Get violation entities from HDFS:
+8. Gets violation entities from HDFS:
 ```
  violationEvents = ImpalaDbUtil.executeQuery(violationQuery);
         } catch (Exception ex) {
@@ -218,7 +218,7 @@ public class HDFSCustomUtil {
 
     }
 ```
-9. Use the following method to process the violation query:
+9. Processes the violation query:
 ```
 public static void processHdfsQuery(final String query) {
 
@@ -260,7 +260,7 @@ public static void processHdfsQuery(final String query) {
 
     }
 ```
-10. Use the following method to process HDFS data and generate/collect violations:
+10. Processes HDFS data and generates/collects violations:
 ```
 public static void collectViolations(final Iterator<HashMap<String, Object>> iterator) {
 
@@ -320,11 +320,11 @@ The EEOUtil provides a method to generate an Enriched Event Object (EEO).
 
 Use the following sample code to generate an EEO:
 
-1. Specify the package:
+1. Specifies the package:
 ```
    package com.snypr.hdfscustomanalytics;
 ```
-2. Import the following: 
+2. Imports the required classes: 
 ```
    import static com.securonix.application.hadoop.uiUtil.websocket.MappedAttributeList.*;
    import com.securonix.snyper.common.EnrichedEventObject;
@@ -332,13 +332,13 @@ Use the following sample code to generate an EEO:
    import org.apache.logging.log4j.LogManager;
    import org.apache.logging.log4j.Logger;
 ```
-3. Specify the class:
+3. Specifies the class:
 ```
 public class EEOUtil {
 
     private final static Logger LOGGER = LogManager.getLogger();
 ```
-4. Use the following method to create an EEO object with the help of an HDFS record:
+4. Creates an EEO object with the help of an HDFS record:
 ```
 public static void populateEEO(final Map<String, Object> map, final EnrichedEventObject eeo) {
 
