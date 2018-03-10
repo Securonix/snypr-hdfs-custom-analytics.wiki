@@ -13,7 +13,7 @@ The Enriched events are available in the Enriched Topic and the Violation events
 
 ## Design Specs:
 The snypr-hdfs-custom-analytics Custom Analytics Spark Job is launched within YARN and does the following:
-* Reads the arguments passed to the spark job (PolicyId)
+* Reads the properties from the customanalyzer.properties file (PolicyId for existing Policy or Details for new policy creation)
 * Reads the hadoop configuration for Kafka, HBase & HDFS from configxml table within MySQL
 * Queries activities/violations in HDFS using Impala/Hive using specified query
 * Sets violations and violation information
