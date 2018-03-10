@@ -3,261 +3,103 @@ The SNYPR HDFS Custom Analytics spark application is a sample code to demonstrat
 
 ## CODE FLOW:
 ```
-com.snypr.hdfscustomanalytics
+com.securonix.customanalyzer
 	|
-	|__HDFSCustomExecutor.Main
+	|__CustomAnalyzerSparkJob.Main
+             |
+             |_CustomAnalyzerHelper.createPolicy
 		|
-		|__HDFSCustomUtil.executeCustomPolicy
+		|__CustomAnalyzer1.formQueries
 			|
-			|_com.securonix.kafkaclient.producers
+			|_QueryProcessor.process
+                             |
+                             |_QueryProcessor.publishViolations
 ```
 
-### HDFSCustomExecutor: 
+### CustomAnalyzerSparkJob.Main: 
 * Reads configurations for Kafka / HBase / HDFS <br>
+* Reads Policy information from the customanalyzer.properties file <br>
+* Calls the CustomAnalyzerHelper.createPolicy method to create new Policy if needed
+* Instantiates the Spark RDD and calls the CustomAnalyzer1.formQueries method to query HDFS for list of violators
+* Sets up executors to process queries in parallel to get violation events from HDFS
 
-### HDFSCustomUtil: 
-* Queries HDFS and performs Analytics
-* Sends violations to Kafka Violation Topic
-* Generates violationEvents
+### CustomAnalyzerHelper.createPolicy: 
+* Creates policy using values for policyName, functionality, categoryId,riskThreatName,criticality and violationEntity
+
+### CustomAnalyzer1.formQueries: 
+* Sets up the query to execute on HDFS to get list of violators matching criteria
+* Puts all violators information in a list
+
+### QueryProcessor.process
+* Iterates through all violators and builds query to execute against HDFS to get events
+* Runs queries against HDFS to get all events
+
+### QueryProcessor.publishViolations
+* Publishes all violation events to Violation Topic for risk scoring & building violation information
 
 Use the following sample code to write your own Spark app for SNYPR. 
 
-## HDFSCustomExecutor class
-The HDFSCustomExecutor class is a helper class that reads the configurations that have been set for the SNYPR cluster in the SNYPR console. This includes connection details and information about HDFS and Kafka.
+## CustomAnalyzerSparkJob Class
+The CustomAnalyzerSparkJob class is the entry point for the SparkJob. In this class, the configurations are read from the SNYPR console for the Hadoop cluster. This includes connection details and information about HDFS and Kafka.
 
-The main method in the HDFSCustomExecutor class is called first when the SPARK application is launched. In this method, the policyId is expected as an argument.
+The main method in the CustomAnalyzerSparkJob class is called first when the SPARK application is launched. In this method, the properties for the policy is read from the customanalyzer.properties file.
 
-Extracts Arguments passed to the Main Method:
-```
-        if (!argumentsMap.containsKey("-pId")) {
-
-            System.err.println("\nERROR: Insufficient input, policy Id is mandatory!");
-            System.err.println("\nMandatory:");
-            System.err.println("\t-pId\t\tPolicy Id");
-            System.err.println("Optional:");
-
-            System.err.println();
-            System.exit(-1);
-        }
-```
-Next, the HDFSCustomExecutor class reads the hadoop configuration details from the SNYPR console database as shown below.
-
-Reads Hadoop settings from the SNYPR database:
-   *Note: This contains all the connection details for the various Hadoop components, including Kafka and HBase. 
+Extracts hadoop configuration from the SNYPR Console database:
+*Note: This contains all the connection details for the various Hadoop components, including Kafka and HBase. 
     If the Hadoop settings are not available, the Spark job will fail to start up.*
 ```
-   hcb = HadoopConfigUtil.getHadoopConfiguration();
-        if (hcb == null) {
-            System.err.println("Unable to obtain Hadoop configuration\n");
-            System.exit(1);
-        }
+        final HadoopConfigBean hcb = HadoopConfigUtil.getHadoopConfiguration();
 ```
-Extracts Kafka connection details:
-  *Note: If the Kafka settings are not available, the Spark job will fail to start up.*
+Next, the CustomAnalyzerSparkJob class reads read policy config from the properties file
+Reads Hadoop settings from the SNYPR database:
+   
 ```
-  KafkaConfigBean kafkaConfigBean = hcb.getKafkaConfigBean();
-        if (kafkaConfigBean == null) {
-            System.err.println("\nERROR: Unable to obtain Kafka configuration\n");
-            System.exit(-1);
-        }
+final InputStream stream =  CustomAnalyzerSparkJob.class.getClassLoader().getResourceAsStream("customanalyzer.properties");
 ```
-Extracts the Violation Topic from the Kafka Connection Details:
+Extracts Policy information details:
+  *Note: If you created a policy from the SNYPR console, you can only provide policyID else enter information for new policy in the customanalyzer.properties file*
+
 ```
-      final Set<String> topicsSet = new HashSet<>(Arrays.asList(kafkaConfigBean.getViolationTopic().split(",")));
-      violationTopic = topicsSet.iterator().next();
-      LOGGER.debug("Violation topic- {}", violationTopic);
+  policy = PolicyUtil.getPolicy(policyId);
+  policyName = props.getProperty("policyName");
+  functionality = props.getProperty("functionality");
+  riskThreatName = props.getProperty("riskThreatName");
+  props.getProperty("violationEntity", "Activityaccount");
 ```
-Gets the PolicyID from the VM arguments of the job's run script. 
+Create a new Policy using the properties
+```
+      policy = createPolicy(policyName, functionality, categoryId, riskThreatName, criticality, violator,         readViolationInfoProperties(props));
+```
+Determines which resourcegroupid's does the policy apply to. 
   *Note: If the policy ID is not available, the Spark job will fail to start up.*
 ```
- long policyId = 0;
-        try {
-            policyId = Integer.parseInt(argumentsMap.get("-pId"));
-        } catch (NumberFormatException ex) {
-            System.err.println("Unable to parse policy Id\n");
-            System.exit(1);
-        }
-
-        policy = PolicyUtil.getPolicy(policyId);
-        if (policy == null) {
-            System.err.println("Unable to obtain policy configuration for Id:" + policyId);
-            System.exit(-1);
-        }
-
-        Properties props = new Properties();
-        props.put("source", HadoopConfigBean.KAFKA_SOURCE.CLUSTER);
+ rgIds = getResourceGroupsForFunctionality(policy.getFunctionality());
 ```
 
-Starts processing for custom analytics: 
+The logic to determine violators is written in CustomAnalyzer1
+*Note: To write your own Analytics, you can create a copy of customAnalyzer1 (example: customAnalyzer2) and call it  *
 ```
-HDFSCustomUtil.executeCustomPolicy(policy);
-    }
-}
+ return CustomAnalyzer1.formQueries(rgId);
 ```
-## HDFSCustomUtil Class
-The HDFSCustomUtil class executes custom queries and detects violations from events within HDFS. 
+If the customAnalyzer1.formMethod detects the metadata for the violation (violator, accountname,ipaddress, time), then we need to extract violation related events to send to the violation topic for further processing. This is done by calling the ap.process method from each executor.
 
-Use the following sample code to write your own HDFSCustomUtil class: 
-
-Uses the violationList to collect all the violation data:
 ```
-    private final static List<EnrichedEventObject> violationList = new ArrayList<>();
+persist.foreachPartition(iterator -> {
+            // Initializes the Kafka producer to publish to Violation Topic
+            final QueryProcessor ap = ((QueryWrapper) wrapper.getValue()).getProcessor(hcb, pm.getValue());
+            // Iterate through list of queries and execute on each partition
+            LOGGER.debug("New Partition:");
+
+            iterator.forEachRemaining(query -> {
+                // Execute query against HDFS using Impala
+
+                LOGGER.debug("Query:{}", query);
+                ap.process(query);
+            });
+        });
 ```
-Execute custom queries on HDFS using executeCustomPolicy method:
+The code below written in QueryProcessor.process method sends the violations to violation topic
 ```
- * EEO object gets generated from HDFS records. Detected violations get published into the Violation Topic.
-     * @throws java.lang.Exception
-     * @author ManishKumar
-     * @version 1.0
-     * @since 2017-03-31
-     * @see <code>publish</code> in the <code>com.securonix.kafkaclient.producers.EEOProducer</code> module
-     */
-
-    public static void executeCustomPolicy(PolicyMaster policy) throws Exception {
-```
-Collects all the events that are detected as violations:
-```
-        List<HashMap<String, Object>> violationEvents = null;
-```
-Gets violation entities using a violationQuery: 
-```
-        final String violationQuery = "select accountname, year, month, dayofmonth, hour, minute from 
-        securonixresource162incoming where transactionstring1='LOGON FAILED' group by accountname, year, month, 
-        dayofmonth, hour, minute having count(accountname)>5";
-
-        try {
-```
-8. Gets violation entities from HDFS:
-```
- violationEvents = ImpalaDbUtil.executeQuery(violationQuery);
-        } catch (Exception ex) {
-            LOGGER.error("Error getting results from HDFS ", ex);
-        }
-
-        if (violationEvents != null && !violationEvents.isEmpty()) {
-
-            for (HashMap<String, Object> violationEvent : violationEvents) {
-
-                String account = (String) violationEvent.get("accountname");
-                String year = (String) violationEvent.get("year");
-                String month = (String) violationEvent.get("month");
-                String day = (String) violationEvent.get("dayofmonth");
-                String hour = (String) violationEvent.get("hour");
-                String minute = (String) violationEvent.get("minute");
-
-                String violationDetailQuery = "select * from securonixresource162incoming where accountname='" + account + "' and year=" + year + " and month=" + month + " and dayofmonth=" + day + " and hour =" + hour + " and minute=" + minute;
-
-                LOGGER.debug("Query- {}", violationDetailQuery);
-                try {
-                    processHdfsQuery(violationDetailQuery);
-                } catch (Exception ex) {
-                    LOGGER.warn("Unable to replace value in {}", violationDetailQuery, ex);
-                }
-
-            }
-
-        } else {
-            LOGGER.info("No Violation found");
-        }
-
-    }
-```
-9. Processes the violation query:
-```
-public static void processHdfsQuery(final String query) {
-
-        List<HashMap<String, Object>> events = null;
-        long resultCount;
-        int offset = 0;
-
-        boolean recordsAvailable = true;
-        while (recordsAvailable) {
-
-            LOGGER.debug("Querying with Offset:{} Max:{} Q:{} ..", offset, BATCH_SIZE, query);
-
-            try {
-
-                // Get all violations events
-                events = ImpalaDbUtil.executeImapalaQuery(query, offset, BATCH_SIZE);
-            } catch (Exception ex) {
-                LOGGER.error("Error getting results from HDFS", ex);
-            }
-
-            if (events == null || events.isEmpty()) {
-                LOGGER.warn("No response from HDFS!");
-                recordsAvailable = false;
-
-            } else {
-                resultCount = events.size();
-                LOGGER.debug("Total documents # {} Returned # {}", resultCount, events.size());
-
-                // process hdfs details and collect violations data
-                collectViolations(events.iterator());
-
-                if (recordsAvailable = resultCount >= BATCH_SIZE) {
-                    offset += BATCH_SIZE;
-                } else {
-                    LOGGER.debug("NO MORE RESULTS FROM HDFS!");
-                }
-            }
-        }
-
-    }
-```
-10. Processes HDFS data and generates/collects violations:
-```
-public static void collectViolations(final Iterator<HashMap<String, Object>> iterator) {
-
-        LOGGER.debug("[Updating violations ..");
-
-        // eeo object will have complete event details (along-with violations details) 
-        EnrichedEventObject eeo;
-
-        // violations : this will have violations details with-in eeo object 
-        List<Violation> violations;
-        Violation v;
-
-        final Long policyId = HDFSCustomExecutor.policy.getId();
-        final String policyName = HDFSCustomExecutor.policy.getName();
-
-        final String violator = HDFSCustomExecutor.policy.getViolator();
-        final long riskthreatid = HDFSCustomExecutor.policy.getRiskthreatid();
-        final String threatname = HDFSCustomExecutor.policy.getThreatname();
-        final long riskTypeId = HDFSCustomExecutor.policy.getRiskTypeId();
-        final Integer categoryid = HDFSCustomExecutor.policy.getCategoryid();
-        final String category = HDFSCustomExecutor.policy.getCategory();
-        final double riskScore = PolicyConstants.CRITICALITY_MAP.get(HDFSCustomExecutor.policy.getCriticality());
-
-        while (iterator.hasNext()) {
-
-            eeo = new EnrichedEventObject();
-
-            // populate eeo object with the help of HDFS details
-            EEOUtil.populateEEO(iterator.next(), eeo);
-
-            eeo.setViolations(violations = new ArrayList<>());
-            violations.add(v = new Violation(policyId, policyName));
-
-            v.setViolator(violator);
-            v.setRiskThreatId(riskthreatid);
-            v.setRiskThreatName(threatname);
-            v.setRiskTypeId(riskTypeId);
-            v.setCategoryId(categoryid);
-            v.setCategory(category);
-            v.setRiskScore(riskScore);
-
-            // eeo object is added to violationList
-            violationList.add(eeo);
-        }
-```
-Gets the Kafka Publisher to publish data into the Violation Topic:
-```
-        if (!violationList.isEmpty()) {
-            HDFSCustomExecutor.eeoProducer.publish(violationList, HDFSCustomExecutor.violationTopic);
-            LOGGER.debug("Violations published # {}", violationList.size());
-            violationList.clear();
-        }
-    }
-
-}
+ // process hdfs details and collect violations data
+                publishViolations(events.iterator());
 ```
